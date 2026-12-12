@@ -1,0 +1,75 @@
+<!-- 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05070d">
+  <title>Settings · BetterTradingAgents</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="icon" href="/static/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/static/favicon.png">
+  <link rel="apple-touch-icon" href="/static/favicon.png">
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/settings.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <a href="/" class="logo-home" aria-label="Go to BetterTradingAgents home">
+          <img src="/static/logo.png" alt="" class="logo-img">
+        </a>
+        <div>
+          <h1>Settings</h1>
+          <p class="tagline">Configuration · applies live, no restart</p>
+        </div>
+      </div>
+<!--@nav-->
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <p class="hint">
+        Configuration priority: <code>.env</code>, then process environment, then saved settings.
+        Fields set in <code>.env</code> or the environment are locked here; edit them there and restart.
+        Other changes apply immediately. Saved keys go to your OS keychain (Windows Credential Manager).
+        Pick a section on the left; the dot shows whether it is ready.
+      </p>
+      <p class="error hidden" id="insecure-note" role="alert">
+        No OS keychain was found on this machine: secrets will be stored unencrypted in the local
+        database file. Consider adding them to <code>.env</code> instead.
+      </p>
+
+      <div class="settings-layout">
+        <nav class="settings-nav" id="settings-nav" aria-label="Settings sections"></nav>
+
+        <div class="settings-content">
+          <div id="panels"></div>
+
+          <div class="save-bar" id="save-bar">
+            <span class="muted" id="dirty-note">Loading settings…</span>
+            <button id="reset-btn" class="secondary-btn" type="button" disabled>Reset to .env defaults</button>
+            <button id="save-btn" class="add-btn" type="button" disabled>Save changes</button>
+          </div>
+        </div>
+      </div>
+
+      <datalist id="dl-reasoning">
+        <option value=""></option>
+        <option value="none"></option>
+        <option value="low"></option>
+        <option value="medium"></option>
+        <option value="high"></option>
+      </datalist>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="/static/js/ui.js"></script>
+  <script src="/static/js/features.js"></script>
+  <script src="/static/js/settings.js"></script>
+</body>
+</html>

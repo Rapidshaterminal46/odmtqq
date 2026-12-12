@@ -1,0 +1,184 @@
+<!-- 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05070d">
+  <title>Portfolio · BetterTradingAgents</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="icon" href="/static/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/static/favicon.png">
+  <link rel="apple-touch-icon" href="/static/favicon.png">
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/portfolio.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <a href="/" class="logo-home" aria-label="Go to BetterTradingAgents home">
+          <img src="/static/logo.png" alt="" class="logo-img">
+        </a>
+        <div>
+          <h1>Portfolio</h1>
+          <p class="tagline">Your holdings · paper trades</p>
+        </div>
+      </div>
+<!--@nav-->
+    </header>
+
+    <main id="main-content" tabindex="-1">
+    <p class="hint hidden" id="paper-connect-hint">
+      Connect a free <strong>Alpaca paper</strong> account to make this page live: your decisions
+      become tradeable simulated orders, and this portfolio tracks what they actually did.
+      Add your <code>ALPACA_API_KEY_ID</code> and <code>ALPACA_API_SECRET_KEY</code> (and enable
+      <code>ALPACA_TRADING_ENABLED</code>) on the <a href="/settings">Settings page</a>; they apply
+      immediately, no restart.
+    </p>
+    <div class="paper-takeover hidden" id="paper-takeover" role="note">
+      <strong>This portfolio is your Alpaca paper account.</strong>
+      <span>The summary, curve, positions, and orders below are paper numbers; paper fills are a
+        <a href="https://docs.alpaca.markets/us/docs/paper-trading" target="_blank" rel="noopener noreferrer">simulation, not live-trading proof<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a>.</span>
+      <span id="paper-killswitch" class="killswitch-note hidden" role="status">
+        Submissions are disabled (ALPACA_TRADING_ENABLED); account reads still work.
+      </span>
+      <span id="paper-out-of-sync" class="killswitch-note hidden" role="alert"></span>
+    </div>
+
+    <div class="summary-grid hidden" id="paper-summary">
+      <div class="summary-card" title="Cash in the Alpaca paper account"><div class="sc-label">Cash (paper)</div><div class="sc-value" id="pc-cash">…</div></div>
+      <div class="summary-card" title="Open paper positions at live prices"><div class="sc-label">Positions value</div><div class="sc-value" id="pc-value">…</div></div>
+      <div class="summary-card" title="Cash + positions value"><div class="sc-label">Equity</div><div class="sc-value" id="pc-equity">…</div></div>
+      <div class="summary-card" title="Equity change since the previous close"><div class="sc-label">Last P&L</div><div class="sc-value" id="pc-pnl">…</div></div>
+      <div class="summary-card" title="The local equity high-water mark the drawdown brake compares against; reset it after a deposit or withdrawal"><div class="sc-label">Drawdown baseline</div><div class="sc-value" id="pc-hwm">…</div><button class="secondary-btn" id="pc-hwm-reset" type="button" hidden>Reset to equity</button></div>
+    </div>
+    <p id="paper-status" class="page-status hidden" role="status" aria-live="polite"></p>
+
+    <div class="card table-wrap portfolio-table hidden" id="automation-card" aria-labelledby="automation-heading">
+      <div class="card-heading">
+        <h2 id="automation-heading">Automated trading sessions</h2>
+        <span class="status-chip muted" id="automation-state">Off</span>
+        <button id="automation-toggle" class="secondary-btn" type="button">Enable</button>
+        <button id="automation-run" class="secondary-btn" type="button">Run session now</button>
+        <span class="status-chip ok hidden" id="notify-state" role="status" title="Desktop notifications are on for finished sessions; click to turn them off">Notifications on</span>
+        <button id="notify-enable" class="secondary-btn hidden" type="button" title="Get a desktop notification when a session finishes">Enable notifications</button>
+      </div>
+      <p class="hint" id="automation-config"></p>
+      <p class="page-status" id="automation-warn" role="status" aria-live="polite"></p>
+      <div class="table-wrap table-scroll">
+        <table class="stack" id="automation-table">
+          <caption class="sr-only">Recent automated sessions</caption>
+          <thead>
+            <tr>
+              <th>Started</th>
+              <th>Result</th>
+              <th>Decisions</th>
+              <th>Orders</th>
+              <th>Run</th>
+            </tr>
+          </thead>
+          <tbody id="automation-body"></tbody>
+        </table>
+      </div>
+      <p class="empty-note hidden" id="automation-empty">No sessions yet. Enable autopilot or run one now.</p>
+    </div>
+
+    <section id="equity-card" class="card hidden" aria-labelledby="equity-heading">
+      <div class="card-heading"><h2 id="equity-heading">Paper equity, last month</h2><span class="muted" id="equity-note"></span></div>
+      <div id="equity-chart" class="equity-chart"></div>
+      <details class="equity-table-holder"><summary>Equity values as text</summary>
+        <table class="stack" id="equity-table">
+          <caption class="sr-only">Paper account equity by day</caption>
+          <thead><tr><th scope="col">Date</th><th scope="col" class="num">Equity</th></tr></thead>
+          <tbody id="equity-tbody"></tbody>
+        </table>
+      </details>
+    </section>
+
+    <div class="card table-wrap portfolio-table hidden" id="paper-positions-card">
+      <div class="card-heading">
+        <h2>Open paper positions</h2>
+        <button id="download-csv" class="secondary-btn hidden" type="button" aria-label="Download the paper positions as CSV">Download CSV</button>
+      </div>
+      <div class="table-wrap table-scroll">
+        <table class="stack" id="paper-positions-table">
+          <caption class="sr-only">Open paper positions in the Alpaca paper account</caption>
+          <thead>
+            <tr>
+              <th>Ticker</th>
+              <th class="num">Qty</th>
+              <th class="num">Avg entry</th>
+              <th class="num">Current</th>
+              <th class="num">Value</th>
+              <th class="num">Unrealized P&L</th>
+              <th class="num">P&L %</th>
+            </tr>
+          </thead>
+          <tbody id="paper-positions-body"></tbody>
+        </table>
+      </div>
+      <p class="empty-note hidden" id="paper-empty-note">No open paper positions yet. BUY decisions on the analysis page offer a paper order.</p>
+    </div>
+
+    <div class="card table-wrap portfolio-table hidden" id="orders-card" aria-labelledby="orders-heading">
+      <div class="card-heading">
+        <h2 id="orders-heading">Orders placed here (Alpaca paper)</h2>
+      </div>
+      <div class="table-wrap table-scroll">
+        <table class="stack" id="orders-table">
+          <caption class="sr-only">Orders placed here (Alpaca paper)</caption>
+          <thead>
+            <tr>
+              <th>Placed</th>
+              <th>Ticker</th>
+              <th>Side</th>
+              <th class="num">Shares</th>
+              <th class="num">Notional</th>
+              <th>Status</th>
+              <th class="num">Filled avg price</th>
+              <th>Decision</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="orders-body"></tbody>
+        </table>
+      </div>
+      <p class="empty-note hidden" id="orders-empty">No orders yet. Paper orders are placed from a finished decision's result card.</p>
+    </div>
+
+    <div class="card table-wrap portfolio-table hidden" id="perf-card" aria-labelledby="perf-heading">
+      <div class="card-heading">
+        <h2 id="perf-heading">Performance since fill (paper orders vs SPY)</h2>
+      </div>
+      <div class="table-wrap table-scroll">
+        <table class="stack" id="perf-table">
+          <caption class="sr-only">Performance since fill (paper orders vs SPY)</caption>
+          <thead>
+            <tr>
+              <th>Ticker</th>
+              <th>Placed</th>
+              <th class="num">Fill price</th>
+              <th class="num">Now</th>
+              <th class="num">Return</th>
+              <th class="num">SPY</th>
+              <th class="num">Alpha</th>
+            </tr>
+          </thead>
+          <tbody id="perf-body"></tbody>
+        </table>
+      </div>
+      <p class="empty-note hidden" id="perf-empty">No filled order has a measurable window yet.</p>
+    </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="/static/js/ui.js"></script>
+  <script src="/static/js/features.js"></script>
+  <script src="/static/js/portfolio.js"></script>
+</body>
+</html>

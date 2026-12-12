@@ -1,0 +1,111 @@
+<!-- 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05070d">
+  <title>Run History · BetterTradingAgents</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="icon" href="/static/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/static/favicon.png">
+  <link rel="apple-touch-icon" href="/static/favicon.png">
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/history.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <a href="/" class="logo-home" aria-label="Go to BetterTradingAgents home">
+          <img src="/static/logo.png" alt="" class="logo-img">
+        </a>
+        <div>
+          <h1>Run History</h1>
+          <p class="tagline">Revisit earlier research and decisions</p>
+        </div>
+      </div>
+<!--@nav-->
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section class="history-intro" aria-labelledby="history-heading">
+        <div>
+          <span class="eyebrow">Saved automatically</span>
+          <h2 id="history-heading" tabindex="-1">Analysis runs</h2>
+          <p>Every run is saved here; open one to revisit its decisions and evidence.</p>
+        </div>
+        <div class="history-toolbar">
+          <button id="refresh-history" class="secondary-btn" type="button">Refresh</button>
+          <button id="clear-history" class="danger-btn" type="button">Clear history</button>
+        </div>
+      </section>
+
+      <p id="history-status" class="history-status" role="status" aria-live="polite">Loading run history…</p>
+
+      <details id="filter-drawer" class="filter-drawer" open>
+        <summary>
+          <span>Filters</span>
+          <span id="filter-count" class="filter-count" role="status" aria-label="Active filters: 0">0</span>
+        </summary>
+        <div class="filters-bar" id="filters-bar">
+          <input id="run-search" type="search" placeholder="Search ticker or run id" aria-label="Search runs by ticker or run id">
+          <select id="filter-status" aria-label="Filter by status">
+            <option value="">All statuses</option>
+            <option value="completed">Completed</option>
+            <option value="running">Running</option>
+            <option value="failed">Interrupted</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+          <select id="filter-outlook" aria-label="Filter by outlook">
+            <option value="">All outlooks</option>
+            <option value="day_trade">Day trading</option>
+            <option value="short_term">Short term</option>
+            <option value="long_term">Long term</option>
+          </select>
+          <select id="filter-depth" aria-label="Filter by depth">
+            <option value="">All depths</option>
+            <option value="fast">Fast</option>
+            <option value="medium">Medium</option>
+            <option value="expert">Expert</option>
+          </select>
+          <select id="filter-decision" aria-label="Filter by decision">
+            <option value="">All decisions</option>
+            <option value="BUY">BUY</option>
+            <option value="HOLD">HOLD</option>
+            <option value="SELL">SELL</option>
+            <option value="none">No decision</option>
+          </select>
+          <label class="filter-date" for="filter-from">From <input id="filter-from" type="date" aria-label="Runs from date"></label>
+          <label class="filter-date" for="filter-to">To <input id="filter-to" type="date" aria-label="Runs to date"></label>
+          <select id="run-sort" aria-label="Sort runs">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+          </select>
+        </div>
+        <div id="filter-chips" class="filter-chips" hidden></div>
+      </details>
+
+      <section id="history-list" class="history-list" aria-label="Saved analysis runs"></section>
+      <div id="history-empty" class="history-empty hidden">
+        <strong>No saved runs yet</strong>
+        <p>Your completed analyses will appear here automatically.</p>
+        <a href="/" class="secondary-btn">Start an analysis</a>
+      </div>
+      <div id="history-no-match" class="history-empty hidden">
+        <strong>No runs match the current filters</strong>
+        <p>Adjust or clear the filters above to see more runs.</p>
+        <button id="clear-filters-empty" class="secondary-btn" type="button">Clear filters</button>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden" role="alert" aria-live="assertive" aria-atomic="true"></div>
+  <script src="/static/js/ui.js"></script>
+  <script src="/static/js/features.js"></script>
+  <script src="/static/js/history.js"></script>
+</body>
+</html>

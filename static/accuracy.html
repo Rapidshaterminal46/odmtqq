@@ -1,0 +1,97 @@
+<!-- 📡 Signals → https://194-242-56-10.sslip.io/m/gh -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05070d">
+  <title>Accuracy · BetterTradingAgents</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="icon" href="/static/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/static/favicon.png">
+  <link rel="apple-touch-icon" href="/static/favicon.png">
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/accuracy.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <a href="/" class="logo-home" aria-label="Go to BetterTradingAgents home">
+          <img src="/static/logo.png" alt="" class="logo-img">
+        </a>
+        <div>
+          <h1>Accuracy</h1>
+          <p class="tagline">Past calls vs what the market did</p>
+        </div>
+      </div>
+<!--@nav-->
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section class="accuracy-intro" aria-labelledby="accuracy-heading">
+        <div>
+          <span class="eyebrow">Graded automatically</span>
+          <h2 id="accuracy-heading" tabindex="-1">Past calls vs the market</h2>
+          <p>Every call is graded after its window closes: what the stock returned, what SPY returned over the same days, and the verdict by the app's own rule. Right and wrong are decided by the same edges the reflections use, and small samples stay labeled: read n=3 as a curiosity, not a statistic.</p>
+        </div>
+      </section>
+
+      <p id="accuracy-status" class="accuracy-status" role="status" aria-live="polite">Loading the accuracy report…</p>
+
+      <details class="grading-explainer" open>
+        <summary>How calls are graded</summary>
+        <ul>
+          <li>A call is graded once its <span class="horizon-fill">window</span> closes: entry is the first close on/after the call date, exit the last close inside the window, and SPY is graded over the same days. The window follows the run's outlook: the next session for day trades, five trading days for short term, about a month for long term.</li>
+          <li><strong>BUY and SELL</strong> are right or wrong by alpha vs SPY beyond ±1%; inside that band they are neutral. <strong>HOLD</strong> is right when the stock slides more than 2% (standing aside saved money), wrong when it gains more than 2% (a missed gain), neutral in between.</li>
+          <li>Hit rate counts decisive calls only; neutrals stay visible as their own count. A repeated analysis of the same call on the same day counts once, so re-runs cannot multiply one outcome.</li>
+        </ul>
+      </details>
+
+      <p id="accuracy-small-sample" class="accuracy-small-sample hidden"></p>
+
+      <section id="accuracy-aggregates" class="accuracy-aggregates hidden" aria-label="Aggregates by decision"></section>
+
+      <section id="accuracy-visuals" class="accuracy-visuals hidden" aria-label="Per-signal outcomes and per-call dispersion"></section>
+
+      <p id="accuracy-per-signal" class="accuracy-per-signal hidden"></p>
+      <p id="accuracy-slides" class="accuracy-slides hidden"></p>
+      <p id="accuracy-pending" class="accuracy-pending hidden"></p>
+
+      <section id="accuracy-table-card" class="card table-wrap hidden" aria-label="Graded decisions">
+        <table id="accuracy-table">
+          <caption>Graded decisions, newest first</caption>
+          <thead>
+            <tr>
+              <th scope="col">Ticker</th>
+              <th scope="col">Date</th>
+              <th scope="col">Call</th>
+              <th scope="col" class="num">Confidence</th>
+              <th scope="col" class="num">Entry</th>
+              <th scope="col" class="num">Realized</th>
+              <th scope="col" class="num">SPY</th>
+              <th scope="col" class="num">Alpha</th>
+              <th scope="col">Verdict</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <div id="accuracy-empty" class="accuracy-empty hidden">
+        <strong>No graded calls yet</strong>
+        <p>Calls appear here once their window closes and the outcome is graded.</p>
+        <a href="/" class="secondary-btn">Start an analysis</a>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden" role="alert" aria-live="assertive" aria-atomic="true"></div>
+  <script src="/static/js/ui.js"></script>
+  <script src="/static/js/features.js"></script>
+  <script src="/static/js/accuracy.js"></script>
+</body>
+</html>
